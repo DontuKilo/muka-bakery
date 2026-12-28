@@ -1,0 +1,105 @@
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+h1,
+h2 {
+  font-family: "Fraunces", serif;
+  font-weight: 600;
+}
+img {
+  display: block;
+}
+body {
+  font-family: "Plus Jakarta Sans", serif;
+  background-color: #0f0e0d;
+  color: #786d65;
+}
+ul,
+ol {
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-left: 0;
+}
+a {
+  text-decoration: none;
+}
+ul {
+  list-style-type: none;
+}
+.container {
+  max-width: 1840px;
+  padding: 0 15px;
+  margin: 0 auto;
+}
+.section {
+  padding-top: 400px;
+  padding-bottom: 400px;
+}
+.back-to-home {
+  background-color: #e0a96d;
+  color: #141210;
+  font-weight: 600;
+  font-size: 20px;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 999px;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.18),
+    0 1px 3px rgba(0, 0, 0, 0.24);
+  cursor: pointer;
+  transition: background-color 250ms ease-in-out;
+  display: flex;
+  width: 200px;
+  margin: 0 auto;
+  align-items: center;
+  justify-content: center;
+  margin-top: 24px;
+}
+.back-to-home:hover,
+.back-to-home:focus {
+  background-color: #ebb982;
+}
+.thanks-title {
+  font-size: 46px;
+  line-height: 1.5;
+  color: #f4efe6;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+.thanks-articule {
+  color: #e0a96d;
+  line-height: 1.15;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: center;
+}
+.thanks-description {
+  font-size: 18px;
+  max-width: 480px;
+  color: #a39b90;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  margin: 0 auto;
+  text-align: center;
+}
+.card {
+  border: 1px solid rgba(244, 239, 230, 0.08);
+  border-radius: 20px;
+  background-color: #141210;
+  width: 560px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+}
