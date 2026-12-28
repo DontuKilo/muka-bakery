@@ -529,11 +529,11 @@ ul {
 }
 .modal-title {
   color: #f4efe6;
-  font-size: 26px;
+  font-size: 30px;
   line-height: 1.5;
   letter-spacing: 0.05em;
   margin: 0 auto;
-  margin-top: 48px;
+  margin-top: 26px;
   margin-bottom: 32px;
 }
 .fieldset-modal {
