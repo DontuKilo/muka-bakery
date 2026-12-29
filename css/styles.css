@@ -24,6 +24,10 @@ body {
   background-color: #0f0e0d;
   color: #786d65;
 }
+body:has(.modal:popover-open) {
+  overflow: hidden;
+  pointer-events: none;
+}
 ul,
 ol {
   margin-top: 0;
@@ -512,20 +516,31 @@ ul {
   background-color: #1d1a17;
   border: 1px solid rgba(244, 239, 230, 0.08);
   width: 480px;
+  position: fixed;
   border-radius: 20px;
   padding: 32px;
   box-shadow:
     0 4px 12px rgba(0, 0, 0, 0.18),
     0 1px 3px rgba(0, 0, 0, 0.24);
-  overflow-y: auto;
+  overflow: hidden;
   max-height: 90vh;
 }
 .modal:popover-open {
   display: flex;
   flex-direction: column;
+  pointer-events: auto;
+}
+.modal-bg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  opacity: 0.08;
+  transform: translate(-50%, -50%);
+  z-index: -1;
 }
 .modal::backdrop {
   background-color: rgba(20, 18, 16, 0.6);
+  backdrop-filter: blur(8px);
 }
 .modal-title {
   color: #f4efe6;
