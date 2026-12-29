@@ -1,6 +1,9 @@
 html {
   scrollbar-gutter: stable;
 }
+html:has(.modal:popover-open) {
+  overflow: hidden;
+}
 h1,
 h2,
 h3,
@@ -28,7 +31,6 @@ body {
   color: #786d65;
 }
 body:has(.modal:popover-open) {
-  overflow: hidden;
   pointer-events: none;
 }
 ul,
@@ -124,11 +126,11 @@ ul {
   transition: opacity 250ms ease-in-out;
 }
 .nav-item:hover::after,
-.nav-item:focus::after {
+.nav-item:focus-visible::after {
   opacity: 1;
 }
 .link-activities:hover,
-.link-activities:focus {
+.link-activities:focus-visible {
   color: #e0a96d;
 }
 .hero-img {
@@ -208,11 +210,11 @@ ul {
   transition: border-color 250ms ease-in-out;
 }
 .hero-button-second:hover,
-.hero-button-second:focus {
+.hero-button-second:focus-visible {
   border-color: rgba(252, 227, 182, 0.4);
 }
 .send-and-hero-button:hover,
-.send-and-hero-button:focus {
+.send-and-hero-button:focus-visible {
   background-color: #ebb982;
 }
 .button-display {
@@ -448,7 +450,7 @@ ul {
   margin-bottom: 64px;
 }
 .visit-us-button:hover,
-.visit-us-button:focus {
+.visit-us-button:focus-visible {
   background-color: #ebb982;
 }
 .img-on-bg-third {
@@ -511,14 +513,18 @@ ul {
   border-top: 1px solid rgba(244, 239, 230, 0.08);
 }
 .icon-border:hover,
-.icon-border:focus {
+.icon-border:focus-visible {
   background-color: #1d1c19;
 }
-
+.modal:not(:popover-open) {
+  display: none;
+}
 .modal {
-  background-color: #1d1a17;
+  background-color: #181513;
   border: 1px solid rgba(244, 239, 230, 0.08);
   width: 480px;
+  display: flex;
+  flex-direction: column;
   position: fixed;
   border-radius: 20px;
   padding: 32px;
@@ -527,11 +533,18 @@ ul {
     0 1px 3px rgba(0, 0, 0, 0.24);
   overflow: hidden;
   max-height: 90vh;
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 250ms ease-in-out,
+    transform 250ms ease-in-out,
+    overlay 250ms allow-discrete,
+    display 250ms allow-discrete;
 }
 .modal:popover-open {
-  display: flex;
-  flex-direction: column;
   pointer-events: auto;
+  opacity: 1;
+  transform: translateY(0);
 }
 .modal-bg {
   position: absolute;
@@ -542,8 +555,27 @@ ul {
   z-index: -1;
 }
 .modal::backdrop {
-  background-color: rgba(20, 18, 16, 0.6);
+  background-color: rgba(14, 12, 11, 0.6);
   backdrop-filter: blur(8px);
+  opacity: 0;
+  transition:
+    opacity 250ms ease-in-out,
+    display 250ms allow-discrete,
+    overlay 250ms allow-discrete;
+}
+.modal:popover-open::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  .modal:popover-open::backdrop {
+    opacity: 0;
+  }
+}
+@starting-style {
+  .modal:popover-open {
+    opacity: 0;
+    transform: translateY(12px);
+  }
 }
 .modal-title {
   color: #f4efe6;
@@ -580,7 +612,7 @@ ul {
     border-color 250ms ease-in-out;
 }
 .svg-close:hover,
-.svg-close:focus {
+.svg-close:focus-visible {
   background-color: #e0a96d;
   color: #141210;
   border-color: #e0a96d;
@@ -699,7 +731,7 @@ ul {
   transition: color 250ms ease-in-out;
 }
 .span-underline:hover,
-.span-underline:focus {
+.span-underline:focus-visible {
   color: #837c73;
 }
 .checkbox-mg {
